@@ -325,4 +325,31 @@ test("user should cancel booking and restore event seats", async () => {
 
 
 
+test("admin should add seats to an event", async () => {
+    const created = await request(app)
+        .post("/api/events")
+        .set("Authorization", `Bearer ${adminToken}`)
+        .send({
+            eventCode: "EVTSEATS01",
+            name: "Extra Seats Concert",
+            venue: "Gwalior Hall",
+            category: "concert",
+            date: "2027-11-15T18:00:00.000Z",
+            price: 500,
+            seatsAvailable: 50
+        });
+
+    const eventId = created.body.event._id;
+
+    const response = await request(app)
+        .post(`/api/events/${eventId}/add-seats`)
+        .set("Authorization", `Bearer ${adminToken}`)
+        .send({ seats: 30 });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.event.seatsAvailable).toBe(80);
+});
+
+
+
 });

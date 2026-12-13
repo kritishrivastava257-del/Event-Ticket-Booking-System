@@ -1,14 +1,17 @@
+
 require("dotenv").config();
-const express = require("express");
-const mongoose = require("mongoose");
-const app = express();
 
-app.use(express.json());
-mongoose
-  .connect("mongodb://localhost:27017/EventTicketBooking")
-  .then(() => console.log("MongoDB connected successfully"))
-  .catch((err) => console.log(err, "DB Connection Failed"));
+const app = require("./app");
+const connectDB = require("./config/db");
 
-app.listen(4000, (err) =>
-  err ? console.log(err) : console.log("Server is running at Port 4000"),
-);
+const PORT = process.env.PORT || 4000;
+
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+};
+
+startServer();

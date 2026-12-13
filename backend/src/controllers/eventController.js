@@ -204,11 +204,54 @@ const deleteEvent = async (req, res) => {
 };
 
 
+const addSeats = async (req, res) => {
+    try {
+        const { seats } = req.body;
+
+        if (!Number.isInteger(seats) || seats <= 0) {
+            return res.status(400).json({
+                message: "Seats must be a positive integer"
+            });
+        }
+
+        const event = await Event.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                date: { $gt: new Date() }
+            },
+            {
+                $inc: { seatsAvailable: seats }
+            },
+            { returnDocument: "after" }
+        );
+
+        if (!event) {
+            return res.status(404).json({
+                message: "Event not found or already started"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Seats added successfully",
+            event
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Unable to add seats",
+            error: error.message
+        });
+    }
+};
+
+
+
 
 module.exports = {
     createEvent,
     getEvents,
     searchEvents,
     updateEvent,
-    deleteEvent
+    deleteEvent,
+    addSeats
 };
