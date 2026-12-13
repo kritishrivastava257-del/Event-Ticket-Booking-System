@@ -1,0 +1,1477 @@
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate
+} from "react-router-dom";
+
+import Auth from "./Pages/Auth";
+import Navbar from "./Components/Navbar";
+import Events from "./Pages/Events";
+import CreateEvent from "./Pages/CreateEvent";
+
+function App() {
+    return (
+        <BrowserRouter>
+            <Routes>
+
+                {/* Login / Register */}
+                <Route
+                    path="/"
+                    element={<Auth />}
+                />
+
+                {/* Events Page */}
+                <Route
+                    path="/events"
+                    element={
+                        <>
+                            <Navbar />
+                            <Events />
+                        </>
+                    }
+                />
+
+                {/* Admin Create Event Page */}
+                <Route
+                    path="/admin/create-event"
+                    element={
+                        <>
+                            <Navbar />
+                            <CreateEvent />
+                        </>
+                    }
+                />
+
+                {/* Redirect unknown routes */}
+                <Route
+                    path="*"
+                    element={<Navigate to="/" replace />}
+                />
+
+            </Routes>
+        </BrowserRouter>
+    );
+}
+
+export default App;
+Your App.jsx code is correct now. ✅
+
+Only one CreateEvent import.
+
+Only one BrowserRouter.
+
+All three routes are correctly configured.
+
+Unknown routes redirect to login.
+
+Next step:
+
+Save App.jsx (Ctrl + S).
+
+Check that CreateEvent.jsx also contains only one export default.
+
+Open http://localhost:5173/.
+
+If the page loads, tell me what happens when you click Create Event. If an error appears, send me the exact terminal error.
+
+Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+Okay, this is now a server-side error (500). It is not necessarily an issue with App.jsx.
+
+We need to identify which request is failing.
+
+Step 1: Check the backend terminal
+Keep the backend running and look at the terminal where you ran:
+
+npm start
+
+Copy the red error message or stack trace that appears when the 500 error occurs.
+
+Step 2: Identify the failing request
+In your browser:
+
+Press F12.
+
+Open the Network tab.
+
+Refresh the page.
+
+Click the request marked red (Status 500).
+
+Send me its Request URL and Response.
+
+Send me these two things first. Don't change any code yet. We'll fix the actual cause instead of guessing.
+
+> frontend@0.0.0 dev
+> vite
+
+
+  VITE v8.4.2  ready in 1410 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+4:52:51 pm [vite] Internal server error: Transform failed with 1 error:
+
+[PARSE_ERROR] A module cannot have multiple default exports.
+      ╭─[ src/Pages/CreateEvent.jsx:6:8 ]
+      │
+    6 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  212 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  418 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  624 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  830 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+ 1036 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+──────╯
+
+  Plugin: vite:oxc
+  File: C:/Users/dell/OneDrive/Desktop/web dev/Assesment/Event Ticket Booking System/Event-Ticket-Booking-System/frontend/src/Pages/CreateEvent.jsx
+      at transformWithOxc (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+      at TransformPluginContext.transform (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+      at TransformPluginContext.<anonymous> (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+      at EnvironmentPluginContainer.transform (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+      at async loadAndTransform (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+4:52:51 pm [vite] (client) Pre-transform error: Transform failed with 1 error:
+
+[PARSE_ERROR] A module cannot have multiple default exports.
+      ╭─[ src/Pages/CreateEvent.jsx:6:8 ]
+      │
+    6 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  212 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  418 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  624 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  830 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+ 1036 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+──────╯
+
+  Plugin: vite:oxc
+  File: C:/Users/dell/OneDrive/Desktop/web dev/Assesment/Event Ticket Booking System/Event-Ticket-Booking-System/frontend/src/Pages/CreateEvent.jsx
+4:52:55 pm [vite] Internal server error: Transform failed with 1 error:
+
+[PARSE_ERROR] A module cannot have multiple default exports.
+      ╭─[ src/Pages/CreateEvent.jsx:6:8 ]
+      │
+    6 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  212 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  418 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  624 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+  830 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+      │ 
+ 1036 │ export default function CreateEvent() {
+      │        ───┬───  
+      │           ╰───── 
+──────╯
+
+  Plugin: vite:oxc
+  File: C:/Users/dell/OneDrive/Desktop/web dev/Assesment/Event Ticket Booking System/Event-Ticket-Booking-System/frontend/src/Pages/CreateEvent.jsx
+      at transformWithOxc (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:7075:19)
+      at TransformPluginContext.transform (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:7150:26)
+      at TransformPluginContext.<anonymous> (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:34659:27)
+      at EnvironmentPluginContainer.transform (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:8596:51)
+      at async loadAndTransform (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:19144:26)
+      at async viteTransformMiddleware (file:///C:/Users/dell/OneDrive/Desktop/web%20dev/Assesment/Event%20Ticket%20Booking%20System/Event-Ticket-Booking-System/frontend/node_modules/vite/dist/node/chunks/node.js:19367:20)
+Found the actual issue. Your CreateEvent.jsx still contains six copies of the component. This is a frontend compilation error, not a backend 500 error.
+
+Let's fix this directly.
+
+Do exactly this:
+Open frontend/src/Pages/CreateEvent.jsx in VS Code.
+
+Click inside the editor.
+
+Press Ctrl + A.
+
+Press Backspace.
+
+Save the now-empty file.
+
+Important: Don't paste the App.jsx code or Events.jsx code here.
+
+Now send me the code you want to use for CreateEvent.jsx, or tell me if you want me to provide a complete replacement. I'll make sure it contains exactly one default export.
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../services/api";
+
+export default function CreateEvent() {
+    const navigate = useNavigate();
+
+    const [form, setForm] = useState({
+        eventCode: "",
+        name: "",
+        venue: "",
+        category: "",
+        date: "",
+        price: "",
+        seatsAvailable: ""
+    });
+
+    const [message, setMessage] = useState("");
+    const [success, setSuccess] = useState(false);
+    const [loading, setLoading] = useState(false);
+
+    const handleChange = (e) => {
+        setForm({ ...form, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (loading) return;
+
+        setMessage("");
+        setSuccess(false);
+
+        if (Object.values(form).some(value => !String(value).trim())) {
+            setMessage("Please fill in all fields.");
+            return;
+        }
+
+        if (
+            Number(form.price) < 0 ||
+            !Number.isFinite(Number(form.price)) ||
+            Number(form.seatsAvailable) <= 0 ||
+            !Number.isInteger(Number(form.seatsAvailable))
+        ) {
+            setMessage("Enter a valid price and positive whole number of seats.");
+            return;
+        }
+
+        if (new Date(form.date) <= new Date()) {
+            setMessage("Please select a future date and time.");
+            return;
+        }
+
+        try {
+            setLoading(true);
+
+            const eventData = {
+                ...form,
+                date: new Date(form.date).toISOString(),
+                price: Number(form.price),
+                seatsAvailable: Number(form.seatsAvailable)
+            };
+
+            await api.post("/events", eventData);
+
+            setSuccess(true);
+            setMessage("Event created successfully!");
+
+            setTimeout(() => navigate("/events"), 1000);
+
+        } catch (error) {
+            setMessage(
+                error.response?.data?.message || "Unable to create event."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const fields = [
+        { name: "eventCode", label: "Event Code", type: "text", placeholder: "EVT001" },
+        { name: "name", label: "Event Name", type: "text", placeholder: "Enter event name" },
+        { name: "venue", label: "Venue", type: "text", placeholder: "Enter event location" },
+        { name: "category", label: "Category", type: "select" },
+        { name: "date", label: "Date and Time", type: "datetime-local" },
+        { name: "price", label: "Ticket Price (₹)", type: "number", placeholder: "500" },
+        { name: "seatsAvailable", label: "Available Seats", type: "number", placeholder: "100" }
+    ];
+
+    const inputClass =
+        "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100";
+
+    return (
+        <div className="min-h-screen bg-slate-50 px-4 py-10 md:px-8">
+
+            <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
+
+                <div className="bg-gradient-to-r from-indigo-700 to-violet-700 px-8 py-8 text-white">
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-indigo-200">
+                        EventBook Admin
+                    </p>
+
+                    <h1 className="text-3xl font-extrabold">
+                        Create New Event
+                    </h1>
+
+                    <p className="mt-2 text-sm text-indigo-100">
+                        Add an event and make it available for booking.
+                    </p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-6 p-6 md:p-9">
+
+                    <div>
+                        <h2 className="text-lg font-bold text-slate-900">
+                            Event Information
+                        </h2>
+                        <p className="mt-1 text-sm text-slate-500">
+                            Fill in all the required event details.
+                        </p>
+                    </div>
+
+                    <div className="grid gap-5 md:grid-cols-2">
+
+                        {fields.map((field) => (
+                            <div
+                                key={field.name}
+                                className={field.name === "name" || field.name === "venue" ? "md:col-span-2" : ""}
+                            >
+                                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                    {field.label}
+                                </label>
+
+                                {field.type === "select" ? (
+                                    <select
+                                        name={field.name}
+                                        value={form[field.name]}
+                                        onChange={handleChange}
+                                        required
+                                        className={inputClass}
+                                    >
+                                        <option value="">Select category</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="concert">Concert</option>
+                                        <option value="conference">Conference</option>
+                                        <option value="sports">Sports</option>
+                                        <option value="theatre">Theatre</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                ) : (
+                                    <input
+                                        type={field.type}
+                                        name={field.name}
+                                        value={form[field.name]}
+                                        onChange={handleChange}
+                                        placeholder={field.placeholder}
+                                        required
+                                        min={
+                                            field.name === "price" ? "0" :
+                                            field.name === "seatsAvailable" ? "1" :
+                                            undefined
+                                        }
+                                        step={field.name === "price" ? "0.01" : "1"}
+                                        className={inputClass}
+                                    />
+                                )}
+                            </div>
+                        ))}
+
+                    </div>
+
+                    {message && (
+                        <div className={`rounded-xl p-4 text-sm font-medium ${
+                            success
+                                ? "border border-green-200 bg-green-50 text-green-700"
+                                : "border border-red-200 bg-red-50 text-red-700"
+                        }`}>
+                            {message}
+                        </div>
+                    )}
+
+                    <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:justify-end">
+
+                        <button
+                            type="button"
+                            onClick={() => navigate("/events")}
+                            className="rounded-xl border border-slate-300 px-7 py-3 font-semibold text-slate-600 transition hover:bg-slate-100"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="rounded-xl bg-indigo-600 px-8 py-3 font-semibold text-white shadow-md transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            {loading ? "Creating Event..." : "Create Event"}
+                        </button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    );
+}
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../services/api";
+
+export default function CreateEvent() {
+    const navigate = useNavigate();
+
+    const [form, setForm] = useState({
+        eventCode: "",
+        name: "",
+        venue: "",
+        category: "",
+        date: "",
+        price: "",
+        seatsAvailable: ""
+    });
+
+    const [message, setMessage] = useState("");
+    const [success, setSuccess] = useState(false);
+    const [loading, setLoading] = useState(false);
+
+    const handleChange = (e) => {
+        setForm({ ...form, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (loading) return;
+
+        setMessage("");
+        setSuccess(false);
+
+        if (Object.values(form).some(value => !String(value).trim())) {
+            setMessage("Please fill in all fields.");
+            return;
+        }
+
+        if (
+            Number(form.price) < 0 ||
+            !Number.isFinite(Number(form.price)) ||
+            Number(form.seatsAvailable) <= 0 ||
+            !Number.isInteger(Number(form.seatsAvailable))
+        ) {
+            setMessage("Enter a valid price and positive whole number of seats.");
+            return;
+        }
+
+        if (new Date(form.date) <= new Date()) {
+            setMessage("Please select a future date and time.");
+            return;
+        }
+
+        try {
+            setLoading(true);
+
+            const eventData = {
+                ...form,
+                date: new Date(form.date).toISOString(),
+                price: Number(form.price),
+                seatsAvailable: Number(form.seatsAvailable)
+            };
+
+            await api.post("/events", eventData);
+
+            setSuccess(true);
+            setMessage("Event created successfully!");
+
+            setTimeout(() => navigate("/events"
+Now I can see exactly what happened. 😅 You have pasted the same component six times in CreateEvent.jsx. That's why Vite keeps reporting six default exports.
+
+Your component code itself is fine. You only need it once.
+
+Do this carefully
+Open frontend/src/Pages/CreateEvent.jsx.
+
+Press Ctrl + A to select the entire file.
+
+Press Backspace.
+
+Paste the code below.
+
+Save with Ctrl + S.
+
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../services/api";
+
+export default function CreateEvent() {
+    const navigate = useNavigate();
+
+    const [form, setForm] = useState({
+        eventCode: "",
+        name: "",
+        venue: "",
+        category: "",
+        date: "",
+        price: "",
+        seatsAvailable: ""
+    });
+
+    const [message, setMessage] = useState("");
+    const [success, setSuccess] = useState(false);
+    const [loading, setLoading] = useState(false);
+
+    const handleChange = (e) => {
+        setForm({ ...form, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setMessage("");
+        setSuccess(false);
+
+        if (Object.values(form).some(value => !String(value).trim())) {
+            setMessage("Please fill in all fields.");
+            return;
+        }
+
+        if (
+            Number(form.price) < 0 ||
+            !Number.isFinite(Number(form.price)) ||
+            Number(form.seatsAvailable) <= 0 ||
+            !Number.isInteger(Number(form.seatsAvailable))
+        ) {
+            setMessage("Enter a valid price and positive whole number of seats.");
+            return;
+        }
+
+        if (new Date(form.date) <= new Date()) {
+            setMessage("Please select a future date and time.");
+            return;
+        }
+
+        try {
+            setLoading(true);
+
+            const eventData = {
+                ...form,
+                date: new Date(form.date).toISOString(),
+                price: Number(form.price),
+                seatsAvailable: Number(form.seatsAvailable)
+            };
+
+            await api.post("/events", eventData);
+
+            setSuccess(true);
+            setMessage("Event created successfully!");
+
+            setTimeout(() => navigate("/events"), 1000);
+        } catch (error) {
+            setMessage(
+                error.response?.data?.message || "Unable to create event."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const fields = [
+        { name: "eventCode", label: "Event Code", type: "text", placeholder: "EVT001" },
+        { name: "name", label: "Event Name", type: "text", placeholder: "Enter event name" },
+        { name: "venue", label: "Venue", type: "text", placeholder: "Enter event location" },
+        { name: "category", label: "Category", type: "select" },
+        { name: "date", label: "Date and Time", type: "datetime-local" },
+        { name: "price", label: "Ticket Price (₹)", type: "number", placeholder: "500" },
+        { name: "seatsAvailable", label: "Available Seats", type: "number", placeholder: "100" }
+    ];
+
+    const inputClass =
+        "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100";
+
+    return (
+        <div className="min-h-screen bg-slate-50 px-4 py-10 md:px-8">
+            <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
+
+                <div className="bg-gradient-to-r from-indigo-700 to-violet-700 px-8 py-8 text-white">
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-indigo-200">
+                        EventBook Admin
+                    </p>
+                    <h1 className="text-3xl font-extrabold">Create New Event</h1>
+                    <p className="mt-2 text-sm text-indigo-100">
+                        Add an event and make it available for booking.
+                    </p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-6 p-6 md:p-9">
+                    <div>
+                        <h2 className="text-lg font-bold text-slate-900">
+                            Event Information
+                        </h2>
+                        <p className="mt-1 text-sm text-slate-500">
+                            Fill in all the required event details.
+                        </p>
+                    </div>
+
+                    <div className="grid gap-5 md:grid-cols-2">
+                        {fields.map((field) => (
+                            <div
+                                key={field.name}
+                                className={
+                                    field.name === "name" || field.name === "venue"
+                                        ? "md:col-span-2"
+                                        : ""
+                                }
+                            >
+                                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                    {field.label}
+                                </label>
+
+                                {field.type === "select" ? (
+                                    <select
+                                        name={field.name}
+                                        value={form[field.name]}
+                                        onChange={handleChange}
+                                        required
+                                        className={inputClass}
+                                    >
+                                        <option value="">Select category</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="concert">Concert</option>
+                                        <option value="conference">Conference</option>
+                                        <option value="sports">Sports</option>
+                                        <option value="theatre">Theatre</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                ) : (
+                                    <input
+                                        type={field.type}
+                                        name={field.name}
+                                        value={form[field.name]}
+                                        onChange={handleChange}
+                                        placeholder={field.placeholder}
+                                        required
+                                        min={
+                                            field.name === "price" ? "0" :
+                                            field.name === "seatsAvailable" ? "1" :
+                                            undefined
+                                        }
+                                        step={field.name === "price" ? "0.01" : "1"}
+                                        className={inputClass}
+                                    />
+                                )}
+                            </div>
+                        ))}
+                    </div>
+
+                    {message && (
+                        <div className={`rounded-xl p-4 text-sm font-medium ${
+                            success
+                                ? "border border-green-200 bg-green-50 text-green-700"
+                                : "border border-red-200 bg-red-50 text-red-700"
+                        }`}>
+                            {message}
+                        </div>
+                    )}
+
+                    <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:justify-end">
+                        <button
+                            type="button"
+                            onClick={() => navigate("/events")}
+                            className="rounded-xl border border-slate-300 px-7 py-3 font-semibold text-slate-600 transition hover:bg-slate-100"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="rounded-xl bg-indigo-600 px-8 py-3 font-semibold text-white shadow-md transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            {loading ? "Creating Event..." : "Create Event"}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    );
+}
+
+Then check: Your terminal should no longer show multiple default exports.
+
+Tell me just one thing: does the Create Event page open now?
+
+booking confirm
+Great! 🎉 Let's verify that booking is actually working.
+
+Open the Events page.
+
+Click Book Tickets on an event.
+
+Enter the number of tickets (e.g. 2).
+
+Click Confirm Booking.
+
+Tell me what happens after clicking Confirm Booking:
+
+Does it show Tickets booked successfully?
+
+Does the available seat count decrease?
+
+Or do you see an error (401, 404, or 500)?
+
+If booking succeeds, we'll move on to the My Bookings page.
+
+yes no 1 showing
+Booking is successful! 🎉
+
+But the available seats are not decreasing on the Events page, right?
+
+Let's check one thing: after booking, refresh the Events page (Ctrl + R).
+
+Does the available seat count decrease after refreshing?
+
+no
+Okay, then the booking is being created, but the seat count isn't updating even after refresh. Let's fix that.
+
+Please send me these two files:
+
+backend/src/controllers/eventController.js
+
+frontend/src/Pages/Events.jsx
+
+I’ll check whether the backend is returning the updated seat count and whether the frontend is displaying the correct field. No need to change anything yet.
+
+import { useEffect, useState } from "react";
+import api from "../services/api";
+
+export default function Events() {
+    const [events, setEvents] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [selectedEvent, setSelectedEvent] = useState(null);
+    const [tickets, setTickets] = useState(1);
+    const [bookingLoading, setBookingLoading] = useState(false);
+    const [bookingMessage, setBookingMessage] = useState("");
+
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+
+    const fetchEvents = async () => {
+        try {
+            const response = await api.get("/events");
+            setEvents(response.data.events || []);
+        } catch (err) {
+            setError("Unable to fetch events.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchEvents();
+    }, []);
+
+    const formatDate = (date) => {
+        return new Date(date).toLocaleString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    };
+
+    const openBooking = (event) => {
+        setSelectedEvent(event);
+        setTickets(1);
+        setBookingMessage("");
+    };
+
+    const handleBooking = async (e) => {
+        e.preventDefault();
+
+        if (!user) {
+            setBookingMessage("Please login before booking tickets.");
+            return;
+        }
+
+        if (!Number.isInteger(Number(tickets)) ||
+            Number(tickets) < 1 ||
+            Number(tickets) > selectedEvent.seatsAvailable) {
+            setBookingMessage("Please enter a valid ticket quantity.");
+            return;
+        }
+
+        try {
+            setBookingLoading(true);
+            setBookingMessage("");
+
+            const response = await api.post(
+                /bookings/${selectedEvent._id},
+                { tickets: Number(tickets) }
+            );
+
+            setBookingMessage(
+                response.data.message || "Tickets booked successfully!"
+            );
+
+            await fetchEvents();
+
+            setTimeout(() => {
+                setSelectedEvent(null);
+                setBookingMessage("");
+            }, 1500);
+
+        } catch (err) {
+            setBookingMessage(
+                err.response?.data?.message || "Booking failed. Please try again."
+            );
+        } finally {
+            setBookingLoading(false);
+        }
+    };
+
+    const getCategoryColor = (category) => {
+        const colors = {
+            technology: "bg-blue-100 text-blue-700",
+            concert: "bg-purple-100 text-purple-700",
+            sports: "bg-green-100 text-green-700",
+            conference: "bg-orange-100 text-orange-700",
+            theatre: "bg-pink-100 text-pink-700"
+        };
+
+        return colors[category?.toLowerCase()] ||
+            "bg-gray-100 text-gray-700";
+    };
+
+    if (loading) {
+        return <p className="p-10 text-center">Loading events...</p>;
+    }
+
+    if (error) {
+        return <p className="p-10 text-center text-red-500">{error}</p>;
+    }
+
+    return (
+        <div className="min-h-screen bg-slate-50 px-5 py-10 md:px-12">
+
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div>
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-indigo-600">
+                        Discover experiences
+                    </p>
+                    <h1 className="text-3xl font-extrabold text-slate-900 md:text-4xl">
+                        Upcoming Events
+                    </h1>
+                    <p className="mt-2 text-slate-500">
+                        Find events and book your next experience.
+                    </p>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 bg-white px-5 py-3 shadow-sm">
+                    <p className="text-sm text-slate-500">Available events</p>
+                    <p className="text-2xl font-bold text-slate-900">
+                        {events.length}
+                    </p>
+                </div>
+            </div>
+
+            {events.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+                    <div className="mb-4 text-5xl">🎟️</div>
+                    <h2 className="text-xl font-bold text-slate-800">
+                        No events available
+                    </h2>
+                    <p className="mt-2 text-slate-500">
+                        New events will appear here when they are created.
+                    </p>
+                </div>
+            ) : (
+                <div className="grid gap-7 sm:grid-cols-2 xl:grid-cols-3">
+                    {events.map((event) => (
+                        <div
+                            key={event._id}
+                            className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                        >
+                            <div className="flex h-32 items-center justify-center bg-gradient-to-br from-indigo-600 to-violet-700">
+                                <span className="text-6xl">🎫</span>
+                            </div>
+
+                            <div className="p-6">
+                                <div className="mb-4 flex items-center justify-between gap-2">
+                                    <span className={rounded-full px-3 py-1 text-xs font-bold capitalize ${getCategoryColor(event.category)}}>
+                                        {event.category}
+                                    </span>
+                                    <span className="text-xs text-slate-400">
+                                        {event.eventCode}
+                                    </span>
+                                </div>
+
+                                <h2 className="mb-4 text-xl font-bold text-slate-900">
+                                    {event.name}
+                                </h2>
+
+                                <div className="space-y-3 text-sm text-slate-600">
+                                    <p>📍 {event.venue}</p>
+                                    <p>📅 {formatDate(event.date)}</p>
+                                    <p>🪑 {event.seatsAvailable} seats available</p>
+                                </div>
+
+                                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
+                                    <div>
+                                        <p className="text-xs text-slate-400">
+                                            Ticket price
+                                        </p>
+                                        <p className="text-2xl font-extrabold text-slate-900">
+                                            ₹{event.price}
+                                        </p>
+                                    </div>
+
+                                    <button
+                                        onClick={() => openBooking(event)}
+                                        disabled={event.seatsAvailable < 1}
+                                        className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                                    >
+                                        {event.seatsAvailable < 1
+                                            ? "Sold Out"
+                                            : "Book Tickets"}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            {/* Booking Modal */}
+            {selectedEvent && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 py-6">
+                    <div className="w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl">
+
+                        <div className="mb-6 flex items-center justify-between">
+                            <h2 className="text-2xl font-bold text-slate-900">
+                                Book Tickets
+                            </h2>
+
+                            <button
+                                onClick={() => setSelectedEvent(null)}
+                                className="text-2xl text-slate-400 hover:text-slate-800"
+                            >
+                                ×
+                            </button>
+                        </div>
+
+                        <h3 className="text-lg font-bold text-indigo-700">
+                            {selectedEvent.name}
+                        </h3>
+
+                        <p className="mt-1 text-sm text-slate-500">
+                            {selectedEvent.venue}
+                        </p>
+
+                        <p className="mt-1 text-sm text-slate-500">
+                            {formatDate(selectedEvent.date)}
+                        </p>
+
+                        <form onSubmit={handleBooking} className="mt-6 space-y-5">
+
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                    Number of Tickets
+                                </label>
+
+                                <input
+                                    type="number"
+                                    min="1"
+                                    max={selectedEvent.seatsAvailable}
+                                    value={tickets}
+                                    onChange={(e) => setTickets(e.target.value)}
+                                    required
+                                    className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                />
+
+                                <p className="mt-1 text-xs text-slate-500">
+                                   
+Your Events.jsx looks correct. It already calls fetchEvents() after a successful booking, and displays event.seatsAvailable.
+
+So the issue is more likely in the backend event-fetching logic or the database update—not in this frontend display code.
+
+Next, send me this file:
+
+backend/src/controllers/eventController.js
+
+I want to check whether the GET /api/events endpoint returns the latest seat count from MongoDB. Don't change Events.jsx yet.
+
+I'll check that controller and give you the exact correction if needed.
+
+const Event = require("../models/event");
+
+const createEvent = async (req, res) => {
+    try {
+        const {
+            eventCode,
+            name,
+            venue,
+            category,
+            date,
+            price,
+            seatsAvailable
+        } = req.body;
+
+        if (
+            !eventCode ||
+            !name ||
+            !venue ||
+            !category ||
+            !date ||
+            price === undefined ||
+            seatsAvailable === undefined
+        ) {
+            return res.status(400).json({
+                message: "All fields are required"
+            });
+        }
+
+        const eventDate = new Date(date);
+
+        if (isNaN(eventDate.getTime()) || eventDate <= new Date()) {
+            return res.status(400).json({
+                message: "Event date must be in the future"
+            });
+        }
+
+        const normalizedCategory = category.trim().toLowerCase();
+
+        const existingEvent = await Event.findOne({
+            eventCode: eventCode.trim()
+        });
+
+        if (existingEvent) {
+            return res.status(409).json({
+                message: "Event code already exists"
+            });
+        }
+
+        const event = await Event.create({
+            eventCode: eventCode.trim(),
+            name: name.trim(),
+            venue: venue.trim(),
+            category: normalizedCategory,
+            date: eventDate,
+            price: Number(price),
+            seatsAvailable: Number(seatsAvailable)
+        });
+
+        return res.status(201).json({
+            message: "Event created successfully",
+            event
+        });
+
+    } catch (error) {
+        console.error("CREATE EVENT ERROR:", error);
+
+        if (error.code === 11000) {
+            return res.status(409).json({
+                message: "Event code already exists"
+            });
+        }
+
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+};
+
+
+const getEvents = async (req, res) => {
+    try {
+        const events = await Event.find({
+            date: { $gt: new Date() }
+        }).sort({ date: 1 });
+
+        return res.status(200).json({ events });
+
+    } catch (error) {
+        console.error("GET EVENTS ERROR:", error);
+
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+};
+
+
+const searchEvents = async (req, res) => {
+    try {
+        const {
+            name,
+            venue,
+            category,
+            startDate,
+            endDate,
+            minPrice,
+            maxPrice
+        } = req.query;
+
+        const filter = {
+            date: { $gt: new Date() }
+        };
+
+        if (name) {
+            filter.name = { $regex: name, $options: "i" };
+        }
+
+        if (venue) {
+            filter.venue = { $regex: venue, $options: "i" };
+        }
+
+        if (category) {
+            filter.category = category.trim().toLowerCase();
+        }
+
+        if (startDate) {
+            filter.date.$gte = new Date(startDate);
+        }
+
+        if (endDate) {
+            filter.date.$lte = new Date(endDate);
+        }
+
+        if (minPrice !== undefined || maxPrice !== undefined) {
+            filter.price = {};
+
+            if (minPrice !== undefined) {
+                filter.price.$gte = Number(minPrice);
+            }
+
+            if (maxPrice !== undefined) {
+                filter.price.$lte = Number(maxPrice);
+            }
+        }
+
+        const events = await Event.find(filter).sort({ date: 1 });
+
+        return res.status(200).json({ events });
+
+    } catch (error) {
+        console.error("SEARCH EVENTS ERROR:", error);
+
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+};
+
+
+const updateEvent = async (req, res) => {
+    try {
+        const event = await Event.findById(req.params.id);
+
+        if (!event) {
+            return res.status(404).json({
+                message: "Event not found"
+            });
+        }
+
+        const allowedFields = [
+            "eventCode",
+            "name",
+            "venue",
+            "category",
+            "date",
+            "price",
+            "seatsAvailable"
+        ];
+
+        for (const field of allowedFields) {
+            if (req.body[field] !== undefined) {
+                event[field] =
+                    field === "category"
+                        ? req.body[field].trim().toLowerCase()
+                        : req.body[field];
+            }
+        }
+
+        await event.save();
+
+        return res.status(200).json({
+            message: "Event updated successfully",
+            event
+        });
+
+    } catch (error) {
+        console.error("UPDATE EVENT ERROR:", error);
+
+        if (error.code === 11000) {
+            return res.status(409).json({
+                message: "Event code already exists"
+            });
+        }
+
+        return res.status(400).json({
+            message: "Unable to update event",
+            error: error.message
+        });
+    }
+};
+
+
+const deleteEvent = async (req, res) => {
+    try {
+        const event = await Event.findByIdAndDelete(req.params.id);
+
+        if (!event) {
+            return res.status(404).json({
+                message: "Event not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Event deleted successfully"
+        });
+
+    } catch (error) {
+        return res.status(400).json({
+            message: "Invalid event ID"
+        });
+    }
+};
+
+
+const addSeats = async (req, res) => {
+    try {
+        const { seats } = req.body;
+
+        if (!Number.isInteger(seats) || seats <= 0) {
+            return res.status(400).json({
+                message: "Seats must be a positive integer"
+            });
+        }
+
+        const event = await Event.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                date: { $gt: new Date() }
+            },
+            {
+                $inc: { seatsAvailable: seats }
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!event) {
+            return res.status(404).json({
+                message: "Event not found or already started"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Seats added successfully",
+            event
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Unable to add seats",
+            error: error.message
+        });
+    }
+};
+
+
+module.exports = {
+    createEvent,
+    getEvents,
+    searchEvents,
+    updateEvent,
+    deleteEvent,
+    addSeats
+};
+Your eventController.js is correct. In particular, getEvents() fetches events directly from MongoDB, so it should return the updated seat count after booking.
+
+The next place to check is the booking operation.
+
+Please send me the current contents of these two files:
+
+backend/src/controllers/bookingController.js
+
+backend/src/routes/bookingRoutes.js
+
+I’ll trace whether the booking actually decrements seatsAvailable and fix the issue without changing your working frontend.
+
+const Booking = require("../models/booking");
+const Event = require("../models/event");
+
+const bookEvent = async (req, res) => {
+    try {
+        const { tickets } = req.body;
+
+        // Validate ticket quantity
+        if (!Number.isInteger(tickets) || tickets < 1) {
+            return res.status(400).json({
+                message: "Tickets must be a positive integer"
+            });
+        }
+
+        // Find event and reserve seats atomically
+        const event = await Event.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                date: { $gt: new Date() },
+                seatsAvailable: { $gte: tickets }
+            },
+            {
+                $inc: { seatsAvailable: -tickets }
+            },
+            { new: true }
+        );
+
+        if (!event) {
+            return res.status(400).json({
+                message: "Event unavailable or insufficient seats"
+            });
+        }
+
+        const booking = await Booking.create({
+            user: req.user.id,
+            event: event._id,
+            tickets,
+            totalPrice: event.price * tickets
+        });
+
+        return res.status(201).json({
+            message: "Tickets booked successfully",
+            booking
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Booking failed",
+            error: error.message
+        });
+    }
+};
+
+
+const getMyBookings = async (req, res) => {
+    try {
+        const bookings = await Booking.find({
+            user: req.user.id
+        })
+            .populate("event", "name venue date price eventCode")
+            .sort({ bookedAt: -1 });
+
+        return res.status(200).json({ bookings });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Unable to fetch bookings",
+            error: error.message
+        });
+    }
+};
+
+//cancelBooking
+const cancelBooking = async (req, res) => {
+    try {
+        const booking = await Booking.findById(req.params.id);
+
+        if (!booking) {
+            return res.status(404).json({
+                message: "Booking not found"
+            });
+        }
+
+        // Only the booking owner can cancel
+        if (booking.user.toString() !== req.user.id) {
+            return res.status(403).json({
+                message: "You cannot cancel this booking"
+            });
+        }
+
+        if (booking.status === "cancelled") {
+            return res.status(400).json({
+                message: "Booking already cancelled"
+            });
+        }
+
+        const event = await Event.findById(booking.event);
+
+        if (!event || event.date <= new Date()) {
+            return res.status(400).json({
+                message: "Cannot cancel booking after event starts"
+            });
+        }
+
+        // Restore available seats
+        await Event.findByIdAndUpdate(
+            event._id,
+            { $inc: { seatsAvailable: booking.tickets } }
+        );
+
+        booking.status = "cancelled";
+        await booking.save();
+
+        return res.status(200).json({
+            message: "Booking cancelled successfully",
+            booking
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Cancellation failed",
+            error: error.message
+        });
+    }
+};
+
+
+
+module.exports = { bookEvent,getMyBookings,cancelBooking };
+I found that your bookEvent controller is written correctly.
+
+This operation should decrease the event's available seats in MongoDB:
+
+$inc: { seatsAvailable: -tickets }
+
+And because you receive a successful booking response, the update should already have happened.
+
+One file is still missing. Please send:
+
+backend/src/routes/bookingRoutes.js
+
+I want to verify that the booking API is connected to this exact bookEvent controller. Don't replace any code yet.
+
