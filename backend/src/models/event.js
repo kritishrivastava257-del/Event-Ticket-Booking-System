@@ -22,7 +22,16 @@ const eventSchema = new mongoose.Schema(
         category: {
             type: String,
             required: true,
-            enum: ["concert", "conference", "sports", "theatre", "other"]
+            enum: [
+                "concert",
+                "conference",
+                "sports",
+                "theatre",
+                "other",
+                "technology"
+            ],
+            lowercase: true,
+            trim: true
         },
         date: {
             type: Date,
@@ -43,3 +52,4 @@ const eventSchema = new mongoose.Schema(
 );
 
 module.exports = mongoose.model("Event", eventSchema);
+

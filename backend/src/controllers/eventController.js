@@ -14,8 +14,11 @@ const createEvent = async (req, res) => {
         } = req.body;
 
         if (
-            !eventCode || !name || !venue ||
-            !category || !date ||
+            !eventCode ||
+            !name ||
+            !venue ||
+            !category ||
+            !date ||
             price === undefined ||
             seatsAvailable === undefined
         ) {
@@ -24,13 +27,19 @@ const createEvent = async (req, res) => {
             });
         }
 
-        if (new Date(date) <= new Date()) {
+        const eventDate = new Date(date);
+
+        if (isNaN(eventDate.getTime()) || eventDate <= new Date()) {
             return res.status(400).json({
                 message: "Event date must be in the future"
             });
         }
 
-        const existingEvent = await Event.findOne({ eventCode });
+        const normalizedCategory = category.trim().toLowerCase();
+
+        const existingEvent = await Event.findOne({
+            eventCode: eventCode.trim()
+        });
 
         if (existingEvent) {
             return res.status(409).json({
@@ -39,13 +48,13 @@ const createEvent = async (req, res) => {
         }
 
         const event = await Event.create({
-            eventCode,
-            name,
-            venue,
-            category,
-            date,
-            price,
-            seatsAvailable
+            eventCode: eventCode.trim(),
+            name: name.trim(),
+            venue: venue.trim(),
+            category: normalizedCategory,
+            date: eventDate,
+            price: Number(price),
+            seatsAvailable: Number(seatsAvailable)
         });
 
         return res.status(201).json({
@@ -54,6 +63,8 @@ const createEvent = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("CREATE EVENT ERROR:", error);
+
         if (error.code === 11000) {
             return res.status(409).json({
                 message: "Event code already exists"
@@ -74,11 +85,11 @@ const getEvents = async (req, res) => {
             date: { $gt: new Date() }
         }).sort({ date: 1 });
 
-        return res.status(200).json({
-            events
-        });
+        return res.status(200).json({ events });
 
     } catch (error) {
+        console.error("GET EVENTS ERROR:", error);
+
         return res.status(500).json({
             message: "Server error",
             error: error.message
@@ -89,7 +100,15 @@ const getEvents = async (req, res) => {
 
 const searchEvents = async (req, res) => {
     try {
-        const { name, venue, category, startDate, endDate, minPrice, maxPrice } = req.query;
+        const {
+            name,
+            venue,
+            category,
+            startDate,
+            endDate,
+            minPrice,
+            maxPrice
+        } = req.query;
 
         const filter = {
             date: { $gt: new Date() }
@@ -104,19 +123,15 @@ const searchEvents = async (req, res) => {
         }
 
         if (category) {
-            filter.category = category.toLowerCase();
+            filter.category = category.trim().toLowerCase();
         }
 
-        if (startDate || endDate) {
-            filter.date = { $gt: new Date() };
+        if (startDate) {
+            filter.date.$gte = new Date(startDate);
+        }
 
-            if (startDate) {
-                filter.date.$gte = new Date(startDate);
-            }
-
-            if (endDate) {
-                filter.date.$lte = new Date(endDate);
-            }
+        if (endDate) {
+            filter.date.$lte = new Date(endDate);
         }
 
         if (minPrice !== undefined || maxPrice !== undefined) {
@@ -136,6 +151,8 @@ const searchEvents = async (req, res) => {
         return res.status(200).json({ events });
 
     } catch (error) {
+        console.error("SEARCH EVENTS ERROR:", error);
+
         return res.status(500).json({
             message: "Server error",
             error: error.message
@@ -149,17 +166,27 @@ const updateEvent = async (req, res) => {
         const event = await Event.findById(req.params.id);
 
         if (!event) {
-            return res.status(404).json({ message: "Event not found" });
+            return res.status(404).json({
+                message: "Event not found"
+            });
         }
 
         const allowedFields = [
-            "eventCode", "name", "venue",
-            "category", "date", "price", "seatsAvailable"
+            "eventCode",
+            "name",
+            "venue",
+            "category",
+            "date",
+            "price",
+            "seatsAvailable"
         ];
 
         for (const field of allowedFields) {
             if (req.body[field] !== undefined) {
-                event[field] = req.body[field];
+                event[field] =
+                    field === "category"
+                        ? req.body[field].trim().toLowerCase()
+                        : req.body[field];
             }
         }
 
@@ -169,7 +196,10 @@ const updateEvent = async (req, res) => {
             message: "Event updated successfully",
             event
         });
+
     } catch (error) {
+        console.error("UPDATE EVENT ERROR:", error);
+
         if (error.code === 11000) {
             return res.status(409).json({
                 message: "Event code already exists"
@@ -182,6 +212,7 @@ const updateEvent = async (req, res) => {
         });
     }
 };
+
 
 const deleteEvent = async (req, res) => {
     try {
@@ -196,6 +227,7 @@ const deleteEvent = async (req, res) => {
         return res.status(200).json({
             message: "Event deleted successfully"
         });
+
     } catch (error) {
         return res.status(400).json({
             message: "Invalid event ID"
@@ -222,7 +254,10 @@ const addSeats = async (req, res) => {
             {
                 $inc: { seatsAvailable: seats }
             },
-            { returnDocument: "after" }
+            {
+                new: true,
+                runValidators: true
+            }
         );
 
         if (!event) {
@@ -243,8 +278,6 @@ const addSeats = async (req, res) => {
         });
     }
 };
-
-
 
 
 module.exports = {
